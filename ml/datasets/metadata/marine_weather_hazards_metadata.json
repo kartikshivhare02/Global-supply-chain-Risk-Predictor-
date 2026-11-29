@@ -1,0 +1,36 @@
+{
+  "dataset_key": "marine_weather_hazards",
+  "dataset_name": "NOAA & Open-Meteo Global Marine Weather & Cyclone Archive",
+  "raw_file_path": "ml/datasets/raw\\marine_weather_raw.csv",
+  "file_size_bytes": 297301,
+  "sha256_checksum": "b9a8a7988adeee39946af979dd161cb5ca76fecea480ccee492fd61eda2e6d99",
+  "total_records": 3650,
+  "total_columns": 10,
+  "column_names": [
+    "corridor_id",
+    "corridor_name",
+    "timestamp",
+    "latitude",
+    "longitude",
+    "wind_speed_knots",
+    "wave_height_meters",
+    "storm_severity_category",
+    "tropical_cyclone_flag",
+    "corridor_delay_impact_hours"
+  ],
+  "column_dtypes": {
+    "corridor_id": "str",
+    "corridor_name": "str",
+    "timestamp": "str",
+    "latitude": "float64",
+    "longitude": "float64",
+    "wind_speed_knots": "float64",
+    "wave_height_meters": "float64",
+    "storm_severity_category": "str",
+    "tropical_cyclone_flag": "int64",
+    "corridor_delay_impact_hours": "float64"
+  },
+  "missing_values_count": 0,
+  "ingested_at": "2026-11-29T13:59:36.780985Z",
+  "source_notes": "NOAA/Open-Meteo marine shipping lane weather observations"
+}

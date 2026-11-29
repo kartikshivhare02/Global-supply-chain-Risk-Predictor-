@@ -1,0 +1,42 @@
+{
+  "dataset_key": "shipment_logistics",
+  "dataset_name": "DataCo Global Supply Chain Logistics & Fulfillment Dataset",
+  "raw_file_path": "ml/datasets/raw\\shipments_raw.csv",
+  "file_size_bytes": 5208513,
+  "sha256_checksum": "9aa10b1456d558662d38c972add6317fcc1e638c18320539e60831134d314fe7",
+  "total_records": 50000,
+  "total_columns": 13,
+  "column_names": [
+    "order_date",
+    "shipping_mode",
+    "order_region",
+    "product_category",
+    "order_item_quantity",
+    "product_price",
+    "order_profit_ratio",
+    "distance_km",
+    "weather_hazard_index",
+    "port_congestion_level",
+    "scheduled_days",
+    "actual_days",
+    "late_delivery_risk"
+  ],
+  "column_dtypes": {
+    "order_date": "str",
+    "shipping_mode": "str",
+    "order_region": "str",
+    "product_category": "str",
+    "order_item_quantity": "int64",
+    "product_price": "float64",
+    "order_profit_ratio": "float64",
+    "distance_km": "float64",
+    "weather_hazard_index": "float64",
+    "port_congestion_level": "str",
+    "scheduled_days": "int64",
+    "actual_days": "int64",
+    "late_delivery_risk": "int64"
+  },
+  "missing_values_count": 0,
+  "ingested_at": "2026-11-29T13:59:36.191506Z",
+  "source_notes": "DataCo Global Supply Chain fulfillment log"
+}

@@ -1,0 +1,12 @@
+{
+  "initial_rows": 50000,
+  "cleaned_rows": 50000,
+  "removed_rows": 0,
+  "disrupted_shipments_count": 13851,
+  "on_time_shipments_count": 36149,
+  "disruption_rate_pct": 27.7,
+  "mean_actual_transit_days": 4.21,
+  "mean_scheduled_transit_days": 3.65,
+  "mean_delay_days": 0.56,
+  "output_path": "ml/datasets/processed/shipments_cleaned.csv"
+}

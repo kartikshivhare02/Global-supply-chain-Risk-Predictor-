@@ -1,0 +1,9 @@
+event_id,timestamp,headline,country_code,event_code,goldstein_scale,avg_tone_sentiment,event_category,disruption_impact_level
+GDELT-2024-001,2024-03-12T08:00:00Z,Dockworkers union at major German ports issues notice for 48-hour warning strike,DE,14,-7.2,-0.68,Port Strike,HIGH
+GDELT-2024-002,2024-04-05T14:30:00Z,Panama Canal draft restrictions intensified following prolonged drought in Gatun watershed,PA,19,-4.5,-0.52,Canal Disruption,CRITICAL
+GDELT-2024-003,2024-05-18T11:15:00Z,Export controls tightened on advanced semiconductor lithography equipment,TW,10,-5.8,-0.45,Customs Embargo,HIGH
+GDELT-2024-004,2024-06-22T09:45:00Z,Security escort mandated for commercial cargo traversing southern Red Sea transit lanes,YE,19,-8.6,-0.82,Security Hazard,CRITICAL
+GDELT-2024-005,2024-07-10T16:00:00Z,Rail freight union in Western Canada authorizes strike mandate across critical grain corridors,CA,14,-6.1,-0.61,Labor Action,MEDIUM
+GDELT-2024-006,2024-08-14T13:20:00Z,Typhoon Shanshan halts maritime container operations across southwest Japan terminals,JP,2,-3.2,-0.4,Natural Disaster,HIGH
+GDELT-2024-007,2024-09-29T18:00:00Z,East Coast US maritime association and ILA union face midnight contract deadline,US,14,-7.9,-0.75,Port Strike,CRITICAL
+GDELT-2024-008,2024-10-15T12:00:00Z,Bunker fuel bunkering operations restricted in Singapore due to contaminated fuel alert,SG,10,-2.8,-0.35,Fuel Disruption,MEDIUM

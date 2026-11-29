@@ -1,0 +1,11 @@
+port_code,port_name,country,latitude,longitude,harbor_size,max_vessel_draft_meters,average_berth_wait_hours,terminal_dwell_time_days,congestion_tier
+SHA,Port of Shanghai,China,31.23,121.47,Large,16.5,48.0,4.2,Severe
+SGP,Port of Singapore,Singapore,1.35,103.82,Large,18.0,18.0,1.8,Low
+RTM,Port of Rotterdam,Netherlands,51.92,4.47,Large,24.0,32.0,3.1,Medium
+LAX,Port of Los Angeles,United States,33.74,-118.26,Large,16.0,42.0,3.8,High
+HAM,Port of Hamburg,Germany,53.55,9.99,Medium,15.0,26.0,2.5,Medium
+ANT,Port of Antwerp,Belgium,51.22,4.4,Large,17.0,22.0,2.2,Low
+BUS,Port of Busan,South Korea,35.1,129.04,Large,16.0,20.0,1.9,Low
+DXB,Port of Jebel Ali,United Arab Emirates,25.01,55.06,Large,17.5,16.0,1.5,Low
+PA-COL,Port of Colon,Panama,9.35,-79.9,Medium,14.5,72.0,6.5,Severe
+SUEZ,Port of Port Said,Egypt,31.26,32.3,Medium,15.5,38.0,3.4,High

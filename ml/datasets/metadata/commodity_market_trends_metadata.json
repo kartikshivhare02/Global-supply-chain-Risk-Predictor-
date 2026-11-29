@@ -1,0 +1,30 @@
+{
+  "dataset_key": "commodity_market_trends",
+  "dataset_name": "Global Bunker Fuel, Energy & Container Freight Index Series",
+  "raw_file_path": "ml/datasets/raw\\commodity_market_raw.csv",
+  "file_size_bytes": 75252,
+  "sha256_checksum": "aff47b11a0430fd4e2b0db04a83634b53cbfb4279f9662ba2300ccf811355a48",
+  "total_records": 1461,
+  "total_columns": 7,
+  "column_names": [
+    "date",
+    "bunker_fuel_price_usd_ton",
+    "brent_crude_usd_barrel",
+    "baltic_dry_index",
+    "container_freight_composite_index",
+    "bunker_fuel_30d_pct_change",
+    "freight_volatility_index"
+  ],
+  "column_dtypes": {
+    "date": "str",
+    "bunker_fuel_price_usd_ton": "float64",
+    "brent_crude_usd_barrel": "float64",
+    "baltic_dry_index": "float64",
+    "container_freight_composite_index": "float64",
+    "bunker_fuel_30d_pct_change": "float64",
+    "freight_volatility_index": "float64"
+  },
+  "missing_values_count": 0,
+  "ingested_at": "2026-11-29T13:59:36.825878Z",
+  "source_notes": "EIA / Baltic Exchange daily fuel and charter index logs"
+}

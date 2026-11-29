@@ -1,0 +1,36 @@
+{
+  "dataset_key": "inventory_demand",
+  "dataset_name": "Multi-Echelon Warehouse Inventory & SKU Demand Series",
+  "raw_file_path": "ml/datasets/raw\\inventory_demand_raw.csv",
+  "file_size_bytes": 1255136,
+  "sha256_checksum": "36e30183171e434bf9bbf65a3e4c5b866a03189cb64cae445f1b2c5255d7d627",
+  "total_records": 20440,
+  "total_columns": 10,
+  "column_names": [
+    "date",
+    "warehouse_id",
+    "sku_id",
+    "daily_demand_units",
+    "closing_stock_units",
+    "safety_stock_threshold",
+    "reorder_point",
+    "lead_time_days",
+    "stockout_flag",
+    "unit_holding_cost_usd"
+  ],
+  "column_dtypes": {
+    "date": "str",
+    "warehouse_id": "str",
+    "sku_id": "str",
+    "daily_demand_units": "int64",
+    "closing_stock_units": "int64",
+    "safety_stock_threshold": "int64",
+    "reorder_point": "int64",
+    "lead_time_days": "int64",
+    "stockout_flag": "int64",
+    "unit_holding_cost_usd": "float64"
+  },
+  "missing_values_count": 0,
+  "ingested_at": "2026-11-29T13:59:36.662263Z",
+  "source_notes": "Multi-echelon warehouse daily inventory logs"
+}

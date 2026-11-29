@@ -1,0 +1,36 @@
+{
+  "dataset_key": "port_congestion",
+  "dataset_name": "World Port Index (WPI) & Global Maritime Congestion Registry",
+  "raw_file_path": "ml/datasets/raw\\port_congestion_raw.csv",
+  "file_size_bytes": 851,
+  "sha256_checksum": "333e14cecb78381f297d95d1370d6f7c7b25b488f1338ecfe4cbe72a8c2a241a",
+  "total_records": 10,
+  "total_columns": 10,
+  "column_names": [
+    "port_code",
+    "port_name",
+    "country",
+    "latitude",
+    "longitude",
+    "harbor_size",
+    "max_vessel_draft_meters",
+    "average_berth_wait_hours",
+    "terminal_dwell_time_days",
+    "congestion_tier"
+  ],
+  "column_dtypes": {
+    "port_code": "str",
+    "port_name": "str",
+    "country": "str",
+    "latitude": "float64",
+    "longitude": "float64",
+    "harbor_size": "str",
+    "max_vessel_draft_meters": "float64",
+    "average_berth_wait_hours": "float64",
+    "terminal_dwell_time_days": "float64",
+    "congestion_tier": "str"
+  },
+  "missing_values_count": 0,
+  "ingested_at": "2026-11-29T13:59:36.840992Z",
+  "source_notes": "NGA World Port Index capacity and berth congestion registry"
+}

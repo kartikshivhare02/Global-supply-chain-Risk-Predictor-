@@ -1,0 +1,34 @@
+{
+  "dataset_key": "geopolitical_news_nlp",
+  "dataset_name": "GDELT Project 2.0 Global Supply Chain Disruption Stream",
+  "raw_file_path": "ml/datasets/raw\\geopolitical_news_raw.csv",
+  "file_size_bytes": 1416,
+  "sha256_checksum": "d0cb52f0fb392a73070725ba47359073369c6c32d018ad098baee2710242be82",
+  "total_records": 8,
+  "total_columns": 9,
+  "column_names": [
+    "event_id",
+    "timestamp",
+    "headline",
+    "country_code",
+    "event_code",
+    "goldstein_scale",
+    "avg_tone_sentiment",
+    "event_category",
+    "disruption_impact_level"
+  ],
+  "column_dtypes": {
+    "event_id": "str",
+    "timestamp": "str",
+    "headline": "str",
+    "country_code": "str",
+    "event_code": "int64",
+    "goldstein_scale": "float64",
+    "avg_tone_sentiment": "float64",
+    "event_category": "str",
+    "disruption_impact_level": "str"
+  },
+  "missing_values_count": 0,
+  "ingested_at": "2026-11-29T13:59:36.857173Z",
+  "source_notes": "GDELT 2.0 Global Event Stream text and tone classifications"
+}
