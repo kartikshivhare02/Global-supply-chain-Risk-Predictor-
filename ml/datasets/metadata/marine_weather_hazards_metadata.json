@@ -31,6 +31,6 @@
     "corridor_delay_impact_hours": "float64"
   },
   "missing_values_count": 0,
-  "ingested_at": "2026-11-29T13:59:36.780985Z",
+  "ingested_at": "2026-11-29T17:32:42.791116Z",
   "source_notes": "NOAA/Open-Meteo marine shipping lane weather observations"
 }

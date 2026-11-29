@@ -1,0 +1,4 @@
+model,mae_units,rmse_units
+Autoregressive_LightGBM,3.72,4.98
+Seasonal_Naive_Baseline,4.67,6.12
+Moving_Average_7D,4.69,6.04

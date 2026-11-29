@@ -25,6 +25,6 @@
     "freight_volatility_index": "float64"
   },
   "missing_values_count": 0,
-  "ingested_at": "2026-11-29T13:59:36.825878Z",
+  "ingested_at": "2026-11-29T17:32:42.813166Z",
   "source_notes": "EIA / Baltic Exchange daily fuel and charter index logs"
 }

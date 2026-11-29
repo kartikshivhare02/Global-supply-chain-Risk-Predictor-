@@ -29,6 +29,6 @@
     "disruption_impact_level": "str"
   },
   "missing_values_count": 0,
-  "ingested_at": "2026-11-29T13:59:36.857173Z",
+  "ingested_at": "2026-11-29T17:32:42.821577Z",
   "source_notes": "GDELT 2.0 Global Event Stream text and tone classifications"
 }

@@ -1,0 +1,6 @@
+regressor_name,mae_days,rmse_days,r2_score
+XGBoost_Regressor,0.746,1.178,0.0819
+LightGBM_Regressor,0.75,1.177,0.0834
+Random_Forest_Regressor,0.753,1.182,0.0754
+Ridge_Regression,0.765,1.176,0.0849
+Linear_Regression,0.765,1.176,0.0849

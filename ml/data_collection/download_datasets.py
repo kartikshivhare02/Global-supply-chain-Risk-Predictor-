@@ -106,7 +106,7 @@ def ingest_suppliers():
         0.001 * defect_ppm +
         0.03 * (100.0 - fin_health) +
         0.05 * lead_time_var +
-        0.8 * single_source - 4.5
+        0.8 * single_source - 2.2
     )
     failure_prob = 1.0 / (1.0 + np.exp(-failure_latent))
     default_flag = (failure_prob > 0.50).astype(int)

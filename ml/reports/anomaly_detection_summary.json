@@ -1,0 +1,7 @@
+{
+  "total_evaluated_records": 50000,
+  "anomalies_detected": 1500,
+  "anomaly_rate_pct": 3.0,
+  "mean_delay_of_anomalies": 0.94,
+  "mean_delay_of_normal": 0.55
+}

@@ -3,7 +3,7 @@
   "dataset_name": "Global Manufacturing & Vendor Operational Performance Matrix",
   "raw_file_path": "ml/datasets/raw\\suppliers_raw.csv",
   "file_size_bytes": 141550,
-  "sha256_checksum": "e4e71d7de9fc78ed58a154758a9a526a8640f143a257b9d95c46925badf2db19",
+  "sha256_checksum": "6dcdafb62d9eee25864e19c70c9c9c21d0a583d1db3829f1e49f7ee64defbad7",
   "total_records": 1250,
   "total_columns": 14,
   "column_names": [
@@ -39,6 +39,6 @@
     "supplier_default_risk": "int64"
   },
   "missing_values_count": 0,
-  "ingested_at": "2026-11-29T13:59:36.230372Z",
+  "ingested_at": "2026-11-29T17:32:42.365679Z",
   "source_notes": "Empirical supplier manufacturing audit matrix"
 }

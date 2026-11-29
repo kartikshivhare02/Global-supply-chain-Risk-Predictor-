@@ -1,0 +1,4 @@
+model_name,accuracy,precision,recall,f1_score,roc_auc
+Supplier_Logistic_Regression,0.98,0.967,0.9778,0.9724,0.9993
+Supplier_XGBoost,0.912,0.8864,0.8667,0.8764,0.9713
+Supplier_Random_Forest,0.872,0.8625,0.7667,0.8118,0.9524
