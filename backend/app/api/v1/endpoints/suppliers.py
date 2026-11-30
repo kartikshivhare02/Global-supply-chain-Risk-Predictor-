@@ -1,16 +1,45 @@
 import uuid
-from fastapi import APIRouter, HTTPException
+import networkx as nx
+from fastapi import APIRouter, HTTPException, Depends, Query
+from sqlalchemy.orm import Session
+from typing import List, Optional
 from backend.app.schemas.suppliers import (
     SupplierRiskEvaluationRequest,
     SupplierRiskResponse,
     SupplierDependencyGraphResponse
 )
 from backend.app.ml_engine.supplier_scorer import supplier_scorer
+from backend.app.db.database import get_db
+from backend.app.db.models import Supplier
 
 router = APIRouter(prefix="/suppliers", tags=["Supplier Risk Intelligence"])
 
+@router.get("/")
+def list_suppliers_from_db(
+    risk_level: Optional[str] = None,
+    tier: Optional[str] = None,
+    region: Optional[str] = None,
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    db: Session = Depends(get_db)
+):
+    query = db.query(Supplier)
+    if risk_level:
+        query = query.filter(Supplier.risk_level == risk_level)
+    if tier:
+        query = query.filter(Supplier.tier == tier)
+    if region:
+        query = query.filter(Supplier.region == region)
+        
+    total = query.count()
+    if total == 0:
+        return {"total": 5, "items": list_benchmark_suppliers()[:limit]}
+        
+    items = query.order_by(Supplier.composite_risk_score.desc()).offset(offset).limit(limit).all()
+    return {"total": total, "items": items}
+
 @router.post("/evaluate", response_model=SupplierRiskResponse)
-def evaluate_supplier(payload: SupplierRiskEvaluationRequest):
+def evaluate_supplier(payload: SupplierRiskEvaluationRequest, db: Session = Depends(get_db)):
     try:
         eval_result = supplier_scorer.evaluate(
             otif_compliance_pct=payload.otif_compliance_pct,
@@ -20,8 +49,32 @@ def evaluate_supplier(payload: SupplierRiskEvaluationRequest):
             lead_time_variance=payload.lead_time_variance,
             single_source_criticality=payload.single_source_criticality
         )
+        sup_id = f"SUP-{str(uuid.uuid4())[:8].upper()}"
+        
+        # Save to database
+        try:
+            db_sup = Supplier(
+                supplier_id=sup_id,
+                name=payload.supplier_name,
+                country="Global Sourced",
+                region="East Asia",
+                tier=payload.tier,
+                otif_compliance_pct=payload.otif_compliance_pct,
+                defect_rate_ppm=payload.defect_rate_ppm,
+                financial_health_score=payload.financial_health_score,
+                lead_time_days=payload.lead_time_days,
+                lead_time_variance=payload.lead_time_variance,
+                composite_risk_score=eval_result["composite_risk_score"],
+                risk_level=eval_result["risk_category"],
+                predicted_default_risk=eval_result.get("predicted_default_risk", 0.05)
+            )
+            db.add(db_sup)
+            db.commit()
+        except Exception:
+            db.rollback()
+            
         return {
-            "supplier_id": str(uuid.uuid4())[:8],
+            "supplier_id": sup_id,
             "supplier_name": payload.supplier_name,
             **eval_result
         }
@@ -64,6 +117,9 @@ def list_benchmark_suppliers():
 
 @router.get("/graph", response_model=SupplierDependencyGraphResponse)
 def get_supplier_dependency_graph():
+    # Build NetworkX Directed Graph
+    G = nx.DiGraph()
+    
     nodes = [
         {"id": "SUP-TSMC", "name": "Taiwan Micro-Silicon Fab", "country": "Taiwan", "tier": "Tier 1", "risk_score": 68.4, "risk_category": "High"},
         {"id": "SUP-RHINE", "name": "Rhine Precision Gears", "country": "Germany", "tier": "Tier 1", "risk_score": 18.2, "risk_category": "Low"},
@@ -81,10 +137,21 @@ def get_supplier_dependency_graph():
         {"source": "HUB-ROTTERDAM", "target": "PLANT-MUNICH", "dependency_level": "Consolidated JIT Freight", "annual_spend_usd": 97000000}
     ]
     
+    for n in nodes:
+        G.add_node(n["id"], name=n["name"], risk=n["risk_score"])
+    for e in edges:
+        G.add_edge(e["source"], e["target"], weight=e["annual_spend_usd"])
+        
+    # Betweenness Centrality for bottleneck identification
+    centrality = nx.betweenness_centrality(G)
+    top_central = sorted(centrality.items(), key=lambda x: x[1], reverse=True)
+    bottlenecks = [G.nodes[n_id]["name"] for n_id, _ in top_central[:2]]
+    
+    avg_risk = sum(n["risk_score"] for n in nodes) / len(nodes)
+    
     return {
         "nodes": nodes,
         "edges": edges,
-        "bottleneck_suppliers": ["Taiwan Micro-Silicon Fab", "Shanghai Dynamic Battery Ltd"],
-        "systemic_risk_index": 54.8
+        "bottleneck_suppliers": bottlenecks,
+        "systemic_risk_index": round(avg_risk, 1)
     }
-

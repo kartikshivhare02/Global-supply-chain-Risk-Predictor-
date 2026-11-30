@@ -698,3 +698,228 @@ Complete the ML development, testing, documentation, and final evaluation report
 Present the results and wait for my explicit approval before starting:
 
 PHASE 4: BACKEND DEVELOPMENT AND API INTEGRATION.
+
+GSCRP – COMBINED DEVELOPMENT PROMPT (PHASE 4 TO PHASE 8)
+
+Act as a Senior AI/ML Engineer, Full-Stack Developer, Backend Architect, and DevOps Engineer.
+
+Continue my project:
+
+Global Supply Chain Risk Predictor (GSCRP)
+
+Phases 1–3 cover architecture, data engineering, and ML model development. Now complete Phases 4–8 as one integrated development workflow.
+
+Follow the approved architecture, folder structure, datasets, and trained ML models. Do not unnecessarily change the existing implementation.
+
+PHASE 4: BACKEND DEVELOPMENT
+
+Build a production-oriented backend using Python, FastAPI, Pydantic, SQLAlchemy, and PostgreSQL/Supabase.
+
+Requirements:
+
+- Implement database models, schemas, migrations, and relationships.
+- Integrate existing trained ML models from Phase 3.
+- Build secure REST APIs.
+- Implement authentication and role-based access where required.
+- Add input validation, error handling, logging, and API documentation.
+
+Create APIs for:
+
+- Suppliers and supplier risk.
+- Shipments and disruption predictions.
+- Inventory and demand forecasts.
+- Market and weather intelligence.
+- Analytics and alerts.
+- AI copilot and recommendations.
+- Simulation scenarios and results.
+
+Never replace actual ML predictions with hardcoded responses.
+
+PHASE 5: FRONTEND DEVELOPMENT
+
+Build a modern, responsive dashboard using Next.js, React, TypeScript, and Tailwind CSS.
+
+Design should look like a professional enterprise supply-chain intelligence platform.
+
+Create these modules:
+
+1. Executive Overview.
+2. Global Supply Chain Map.
+3. Supplier Intelligence.
+4. Shipment Monitoring.
+5. Inventory & Demand Forecasting.
+6. Market Intelligence.
+7. Weather & Risk Monitoring.
+8. AI Intelligence Center.
+9. Digital Twin / Simulation.
+10. Alerts and Reports.
+11. Settings and User Management.
+
+Requirements:
+
+- Use real backend APIs.
+- Display actual ML predictions and metrics.
+- Add interactive charts, tables, filters, and search.
+- Show risk levels with clear visual indicators.
+- Add loading, empty, and error states.
+- Ensure mobile, tablet, and desktop responsiveness.
+- Avoid static or fabricated dashboard data.
+- Use Leaflet or an appropriate map library for geographical visualization.
+
+PHASE 6: AI INTEGRATION
+
+Implement an AI-powered supply-chain intelligence layer.
+
+A. RAG-based AI Copilot
+
+- Integrate an LLM API.
+- Build a retrieval-augmented generation pipeline.
+- Use relevant project data, reports, supplier records, shipment information, and news.
+- Use PostgreSQL pgvector or another suitable vector database.
+- Provide context-aware answers with source references.
+- Never invent facts when supporting information is unavailable.
+
+B. News Intelligence
+
+- Collect supply-chain-related news using verified sources or APIs.
+- Use NLP to extract events, locations, commodities, companies, and risk categories.
+- Identify relevant disruptions and summarize their possible impact.
+- Link news events to affected suppliers, routes, or regions where evidence supports it.
+
+C. Multi-Agent AI System
+
+Implement specialized agents:
+
+1. Monitoring Agent – monitors supply-chain data and alerts.
+2. News Intelligence Agent – analyzes relevant news and events.
+3. Prediction Agent – retrieves ML model predictions.
+4. Impact Analysis Agent – evaluates potential downstream effects.
+5. Recommendation Agent – suggests practical mitigation actions.
+
+Agents must use actual data and tools, not simply generate impressive-looking responses.
+
+Add guardrails, source validation, logging, and human approval for consequential actions.
+
+PHASE 7: DIGITAL TWIN AND ADVANCED SIMULATION
+
+Build an interactive supply-chain simulation engine.
+
+Allow users to simulate scenarios such as:
+
+- Major supplier failure.
+- Port closure.
+- Severe weather disruption.
+- Transportation delays.
+- Commodity price increases.
+- Sudden demand spikes.
+- Inventory shortages.
+
+For each scenario:
+
+- Allow users to configure assumptions.
+- Identify potentially affected suppliers, shipments, and products.
+- Estimate delays, inventory impact, and potential business consequences where data supports it.
+- Compare baseline and simulated outcomes.
+- Show risk changes and recommended mitigation strategies.
+- Clearly distinguish simulated estimates from actual observed outcomes.
+
+Build a supplier dependency graph to visualize connections and potential downstream effects.
+
+Do not fabricate financial losses, supply-chain relationships, or simulation certainty. Document assumptions and limitations.
+
+PHASE 8: TESTING, SECURITY AND DEPLOYMENT
+
+Testing
+
+- Unit testing.
+- API integration testing.
+- ML inference testing.
+- Frontend testing.
+- Database testing.
+- Authentication and authorization testing.
+- AI/RAG evaluation.
+- Simulation validation.
+- End-to-end testing.
+
+Use Pytest for Python and suitable testing tools for Next.js.
+
+Security
+
+- Secure API keys and environment variables.
+- Validate and sanitize inputs.
+- Apply authentication and authorization.
+- Protect database access.
+- Add rate limiting where appropriate.
+- Avoid exposing sensitive data.
+- Configure CORS securely.
+
+Deployment
+
+- Dockerize backend and supporting services.
+- Deploy frontend to Vercel or a suitable platform.
+- Deploy backend to a compatible hosting provider.
+- Use Supabase/PostgreSQL for database hosting.
+- Configure environment variables.
+- Set up GitHub-based deployment and CI/CD.
+- Add health checks, logs, and error monitoring.
+- Verify the deployed application end to end.
+
+Do not commit secrets or credentials to GitHub.
+
+FINAL PROJECT REQUIREMENTS
+
+The final application must have:
+
+1. A working frontend connected to the backend.
+2. Real database integration.
+3. Actual trained ML model integration.
+4. Working prediction APIs.
+5. Interactive global supply-chain dashboard.
+6. Supplier and shipment risk intelligence.
+7. Inventory forecasting where supported by data.
+8. Weather and market intelligence integrations.
+9. RAG-based AI copilot.
+10. Functional multi-agent workflows.
+11. Digital twin and scenario simulation.
+12. Supplier dependency visualization.
+13. Alerts and reports.
+14. Authentication and security.
+15. Automated tests.
+16. Deployment documentation.
+
+STRICT DEVELOPMENT INSTRUCTIONS
+
+- Inspect existing code before making changes.
+- Preserve working Phase 1–3 implementations.
+- Do not overwrite or delete existing datasets and trained models.
+- Do not use fake data or hardcoded predictions in the final application.
+- Do not create buttons or modules that do not work.
+- Connect every feature to its actual backend service.
+- Clearly label unavailable integrations and incomplete features.
+- Use modular, maintainable, documented code.
+- Test each major module before integrating it.
+- Maintain Git commits and update README documentation.
+- Fix errors rather than hiding them.
+- Never claim a feature is complete without testing it.
+
+FINAL DELIVERY
+
+When all phases are complete, provide:
+
+- Complete source code.
+- Updated project architecture.
+- Working application.
+- Database schema and migrations.
+- API documentation.
+- ML and AI integration documentation.
+- Test results.
+- Deployment instructions.
+- Environment variable template.
+- Final README.
+- Known limitations and future improvements.
+
+First inspect the existing repository and Phase 1–3 deliverables. Create an implementation plan, then execute Phases 4–8 in order without skipping dependencies.
+
+You may proceed through all phases without asking for approval after each phase, but report progress, test results, and blockers clearly.
+
+Final objective: Deliver a functional, tested, deployed, end-to-end AI-powered Global Supply Chain Risk Predictor—not just a UI prototype or collection of disconnected modules.

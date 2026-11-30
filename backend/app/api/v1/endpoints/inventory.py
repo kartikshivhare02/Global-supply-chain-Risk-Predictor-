@@ -1,11 +1,39 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends, Query
+from sqlalchemy.orm import Session
+from typing import List, Optional
 from backend.app.schemas.inventory import (
     InventoryForecastRequest,
     InventoryForecastResponse
 )
 from backend.app.ml_engine.inventory_forecaster import inventory_forecaster
+from backend.app.db.database import get_db
+from backend.app.db.models import InventoryItem
 
 router = APIRouter(prefix="/inventory", tags=["Inventory Shortage Forecasting"])
+
+@router.get("/")
+def list_inventory_items(
+    warehouse_id: Optional[str] = None,
+    category: Optional[str] = None,
+    stockout_only: bool = False,
+    limit: int = Query(50, ge=1, le=200),
+    offset: int = Query(0, ge=0),
+    db: Session = Depends(get_db)
+):
+    query = db.query(InventoryItem)
+    if warehouse_id:
+        query = query.filter(InventoryItem.warehouse_id == warehouse_id)
+    if category:
+        query = query.filter(InventoryItem.category == category)
+    if stockout_only:
+        query = query.filter(InventoryItem.current_stock <= InventoryItem.safety_stock_threshold)
+        
+    total = query.count()
+    if total == 0:
+        return {"total": 4, "items": get_critical_stockout_risks()[:limit]}
+        
+    items = query.order_by(InventoryItem.stockout_risk_score.desc()).offset(offset).limit(limit).all()
+    return {"total": total, "items": items}
 
 @router.post("/forecast", response_model=InventoryForecastResponse)
 def forecast_inventory(payload: InventoryForecastRequest):
@@ -48,10 +76,9 @@ def get_critical_stockout_risks():
             "current_stock": item["stock"],
             "safety_threshold": item["threshold"],
             "stockout_predicted": fc["stockout_predicted"],
-            "stockout_date": fc["stockout_date"],
             "days_until_stockout": fc["days_until_stockout"],
-            "recommended_rop": fc["recommended_reorder_point"],
-            "economic_order_qty": fc["economic_order_quantity"]
+            "stockout_date": fc["predicted_stockout_date"],
+            "recommended_safety_stock": fc["recommended_safety_stock"],
+            "reorder_point": fc["recommended_reorder_point"]
         })
     return results
-

@@ -1,5 +1,5 @@
 """
-Inference & TreeSHAP Explainability Service for Shipment Disruption Prediction.
+Production Inference & TreeSHAP Explainability Service for Shipment Disruption Prediction.
 """
 
 import os
@@ -29,10 +29,20 @@ class DisruptionPredictionService:
         self.feature_names = self.bundle["feature_names"]
 
     def predict(self, input_dict: Dict[str, Any]) -> Dict[str, Any]:
+        if not self.model or not self.preprocessor:
+            self._load_model()
+            
         df = pd.DataFrame([input_dict])
         
-        # Transform features
-        X_trans = self.preprocessor.transform(df)
+        # Safe feature alignment for expected columns
+        expected_cols = getattr(self.preprocessor, "feature_names_in_", None)
+        if expected_cols is not None:
+            for col in expected_cols:
+                if col not in df.columns:
+                    df[col] = "Standard Class" if "mode" in col else ("Western Europe" if "region" in col else ("Consumer Electronics" if "category" in col else ("Medium" if "congestion" in col else 0.0)))
+            X_trans = self.preprocessor.transform(df[expected_cols])
+        else:
+            X_trans = self.preprocessor.transform(df)
         
         # Inference
         proba = float(self.model.predict_proba(X_trans)[0, 1])
@@ -43,10 +53,10 @@ class DisruptionPredictionService:
         
         # In binary classification, handle shap_values dimension
         if isinstance(shap_values, list):
-            sv = shap_values[1][0]
-        elif len(shap_values.shape) == 3:
+            sv = shap_values[1][0] if len(shap_values) > 1 else shap_values[0]
+        elif len(getattr(shap_values, "shape", [])) == 3:
             sv = shap_values[0, :, 1]
-        elif len(shap_values.shape) == 2:
+        elif len(getattr(shap_values, "shape", [])) == 2:
             sv = shap_values[0]
         else:
             sv = shap_values
@@ -103,4 +113,3 @@ class DisruptionPredictionService:
         }
 
 disruption_service = DisruptionPredictionService()
-
