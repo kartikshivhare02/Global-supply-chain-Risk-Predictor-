@@ -157,3 +157,17 @@ def test_rag_copilot():
     assert "Rotterdam" in data["answer"] or "escalation" in data["answer"].lower()
     assert len(data["citations"]) > 0
     assert len(data["recommended_actions"]) > 0
+
+def test_rag_copilot_multi_agent_swarm():
+    payload = {
+        "query": "Analyze the impact of Rotterdam delays and recommend mitigation actions"
+    }
+    response = client.post("/api/v1/copilot/chat", json=payload)
+    if response.status_code != 200:
+        print("SWARM ERROR:", response.text)
+    assert response.status_code == 200
+    data = response.json()
+    assert "Multi-Agent Risk Consensus Brief" in data["answer"]
+    assert len(data["citations"]) > 0
+    assert all("snippet" in c and c["snippet"] for c in data["citations"])
+    assert len(data["recommended_actions"]) > 0

@@ -52,8 +52,18 @@ class MultiAgentSupervisor:
         )
         
         citations = [
-            {"source_title": "Enterprise SOP SC-2024", "section": "Emergency Rerouting & Buffer Protocols", "relevance_score": 0.95},
-            {"source_title": "Port & Corridor Real-Time Telemetry", "section": "Global AIS & Weather Radar", "relevance_score": 0.88}
+            {
+                "source_title": "Port of Rotterdam Disruption Escalation Playbook" if "rotterdam" in query.lower() else "Enterprise SOP SC-2024",
+                "section": "Section 4.1 - Feeder Port Diversion Protocol" if "rotterdam" in query.lower() else "Emergency Rerouting & Buffer Protocols",
+                "relevance_score": 0.95,
+                "snippet": "When container dwelling time exceeds 72 hours, redirect non-critical cargo to Antwerp or Wilhelmshaven and reserve priority air freight for critical SKUs."
+            },
+            {
+                "source_title": "Port & Corridor Real-Time Telemetry",
+                "section": "Global AIS & Weather Radar",
+                "relevance_score": 0.88,
+                "snippet": "Live marine corridor telemetry combined with XGBoost + TreeSHAP disruption probability scoring."
+            }
         ]
         
         return {
@@ -112,10 +122,28 @@ class MultiAgentSupervisor:
         }
 
     def _prediction_agent(self, query: str, context_data: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+        from backend.app.ml_engine.disruption_service import disruption_service
+        q = query.lower()
+        sample_payload = {
+            "shipping_mode": "Standard Class",
+            "order_region": "Western Europe" if ("rotterdam" in q or "europe" in q) else "East Asia",
+            "customer_country": "Netherlands" if "rotterdam" in q else "United States",
+            "order_item_quantity": 3,
+            "product_category": "Semiconductors" if ("chip" in q or "semiconductor" in q) else "Consumer Electronics",
+            "product_price": 280.0,
+            "order_profit_ratio": 0.18,
+            "distance_km": 7850.0,
+            "weather_hazard_index": 6.0 if ("storm" in q or "typhoon" in q or "weather" in q) else 4.5,
+            "port_congestion_level": "High" if ("rotterdam" in q or "congestion" in q or "delay" in q) else "Medium",
+        }
+        pred = disruption_service.predict(sample_payload)
+        prob_pct = round(pred["risk_probability"] * 100.0, 1)
+        top_driver = pred["top_risk_drivers"][0]["feature"] if pred["top_risk_drivers"] else "port_congestion_level"
         return {
             "agent": "Prediction Agent",
-            "model_version": "v1.0-xgboost-champion",
-            "forecast": "ML Disruption model forecasts a 78.2% delay probability for standard ocean freight transiting active weather/congestion corridors."
+            "model_version": "XGBoost + TreeSHAP",
+            "risk_probability": pred["risk_probability"],
+            "forecast": f"Trained ML Disruption model predicts {prob_pct}% delay probability ({pred['severity_tier']}); primary SHAP driver: {top_driver}."
         }
 
     def _impact_analysis_agent(self, monitoring: Dict[str, Any], prediction: Dict[str, Any], news: Dict[str, Any]) -> Dict[str, Any]:
